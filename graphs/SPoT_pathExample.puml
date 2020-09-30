@@ -1,0 +1,35 @@
+@startuml
+
+package SPoT {
+  usecase "Path JIRA" as PJI
+  usecase "Update JIRA" as UJI
+
+  usecase "into JIRA Entity" as JEN
+
+  usecase "read GIT" as RGI
+  usecase "read BCP" as RBC
+}
+
+package External {
+
+ usecase "GIT" as GIT
+ usecase "BCP" as BCP
+ usecase "JIRA" as JIR
+
+}
+
+top to bottom direction
+
+PJI --> RGI
+PJI --> RBC
+
+RGI --> JEN
+RBC --> JEN
+
+GIT --> RGI : PUSH notif
+BCP --> RBC : Scheduled PULL
+
+JEN --> UJI
+UJI --> JIR
+
+@enduml
