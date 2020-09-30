@@ -15,3 +15,4 @@ or manual interaction via cockpit panel. After defined/chosen a SPoT path the co
 into SPoT entities and sent for update.
 
 ![example](./img/SPoT_pathExample.png)
+> Proposal for a JIRA path
